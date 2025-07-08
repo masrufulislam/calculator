@@ -1,0 +1,419 @@
+/* General body styling */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Orbitron', sans-serif; /* Set Orbitron for the entire body */
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec); /* Soft gradient background for light mode */
+    transition: background 0.3s ease; /* Smooth transition for theme change */
+    overflow: hidden; /* Prevent scrolling */
+}
+
+/* Color variables for themes */
+:root {
+    /* Light Theme */
+    --calc-bg-light: #ffffff;
+    --display-bg-light: #f0f0f0;
+    --text-color-light: #333333;
+    --btn-bg-light: #e0e0e0;
+    --btn-hover-light: #d0d0d0;
+    --operator-btn-bg-light: #f39c12;
+    --operator-btn-hover-light: #e67e22;
+    --equals-btn-bg-light: #2ecc71;
+    --equals-btn-hover-light: #27ae60;
+    --clear-btn-bg-light: #e74c3c;
+    --clear-btn-hover-light: #c0392b;
+    --function-btn-bg-light: #3498db;
+    --function-btn-hover-light: #2980b9;
+    --shadow-color-light: grey;
+    --border-color-light: black;
+
+    /* Dark Theme */
+    --calc-bg-dark: #2c3e50;
+    --display-bg-dark: #34495e;
+    --text-color-dark: #ecf0f1;
+    --btn-bg-dark: #4a6572;
+    --btn-hover-dark: #607d8b;
+    --operator-btn-bg-dark: #d35400;
+    --operator-btn-hover-dark: #e67e22;
+    --equals-btn-bg-dark: #1abc9c;
+    --equals-btn-hover-dark: #16a085;
+    --clear-btn-bg-dark: #c0392b;
+    --clear-btn-hover-dark: #e74c3c;
+    --function-btn-bg-dark: #2784A8;
+    --function-btn-hover-dark: #1976d2;
+    --shadow-color-dark: black;
+    --border-color-dark: white; 
+}
+
+/* Dark theme specific styles for body */
+body.dark-theme {
+    background: linear-gradient(0deg, rgba(13, 68, 92, 1) 0%, rgba(0, 0, 0, 1) 50%, rgba(13, 68, 92, 1) 100%);
+}
+
+/* Calculator container styling */
+.calculator-container {
+    background-color: var(--calc-bg-light);
+    border-radius: 20px;
+    box-shadow: 0 15px 30px var(--shadow-color-light);
+    padding: 30px;
+    width: 320px; 
+    border: 1px solid var(--border-color-light);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Dark theme specific styles for calculator container */
+.calculator-container.dark-theme {
+    background-color: transparent; /* Makes the body's gradient visible through the calculator */
+    box-shadow: 0 15px 30px var(--shadow-color-dark);
+    border-color: var(--border-color-dark);
+}
+
+/* Display area styling */
+.calculator-display {
+    background-color: var(--display-bg-light);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: right;
+    overflow: hidden; /* Hide overflow text */
+    border: 1px solid var(--border-color-light);
+    box-shadow: inset 0 2px 5px var(--shadow-color-light);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.calculator-container.dark-theme .calculator-display {
+    background-color: var(--display-bg-dark);
+    border-color: var(--border-color-dark);
+    box-shadow: inset 0 2px 5px var(--shadow-color-dark);
+}
+
+.history-display {
+    font-size: 1.2em;
+    color: var(--text-color-light);
+    font-family: 'Orbitron', sans-serif; /* Explicitly set font */
+    min-height: 1.2em; /* Ensure it takes space even when empty */
+    opacity: 0.7; /* Slightly faded */
+    margin-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+.calculator-container.dark-theme .history-display {
+    color: var(--text-color-dark);
+}
+
+.main-display {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 2.5em;
+    color: var(--text-color-light);
+    text-align: right;
+    padding: 0;
+    outline: none;
+    caret-color: transparent; /* Hide the cursor */
+    font-family: 'Orbitron', sans-serif; /* Explicitly set font */
+    transition: color 0.3s ease;
+}
+
+.calculator-container.dark-theme .main-display {
+    color: var(--text-color-dark);
+}
+
+/* Buttons grid layout */
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* Default 6 columns */
+    gap: 12px;
+}
+
+/* General button styling */
+.btn {
+    padding: 18px 0;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px var(--shadow-color-light);
+    transition: all 0.2s ease;
+    background-color: var(--btn-bg-light);
+    color: var(--text-color-light);
+    font-family: 'Orbitron', sans-serif; /* Explicitly set font for all buttons */
+}
+
+.calculator-container.dark-theme .btn {
+    background-color: var(--btn-bg-dark);
+    color: var(--text-color-dark);
+    box-shadow: 0 4px 8px var(--shadow-color-dark);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px var(--shadow-color-light);
+}
+
+.calculator-container.dark-theme .btn:hover {
+    box-shadow: 0 6px 12px var(--shadow-color-dark);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px var(--shadow-color-light);
+}
+
+.calculator-container.dark-theme .btn:active {
+    box-shadow: 0 2px 4px var(--shadow-color-dark);
+}
+
+/* Specific button type styling */
+.number-btn {
+    background-color: var(--btn-bg-light);
+}
+.calculator-container.dark-theme .number-btn {
+    background-color: var(--btn-bg-dark);
+}
+.number-btn:hover {
+    background-color: var(--btn-hover-light);
+}
+.calculator-container.dark-theme .number-btn:hover {
+    background-color: var(--btn-hover-dark);
+}
+
+.operator-btn {
+    background-color: var(--operator-btn-bg-light);
+    color: #fff;
+    font-weight: bold;
+}
+.calculator-container.dark-theme .operator-btn {
+    background-color: var(--operator-btn-bg-dark);
+}
+.operator-btn:hover {
+    background-color: var(--operator-btn-hover-light);
+}
+.calculator-container.dark-theme .operator-btn:hover {
+    background-color: var(--operator-btn-hover-dark);
+}
+
+.equals-btn {
+    background-color: var(--equals-btn-bg-light);
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.8em;
+}
+/* Styling for the wide equals button in 6-column layout */
+.wide-equals-btn {
+    grid-column: span 3; 
+}
+
+.calculator-container.dark-theme .equals-btn {
+    background-color: var(--equals-btn-bg-dark);
+}
+.equals-btn:hover {
+    background-color: var(--equals-btn-hover-light);
+}
+.calculator-container.dark-theme .equals-btn:hover {
+    box-shadow: 0 6px 12px var(--shadow-color-dark);
+}
+
+.clear-btn {
+    background-color: var(--clear-btn-bg-light);
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+.calculator-container.dark-theme .clear-btn {
+    background-color: var(--clear-btn-bg-dark);
+}
+.clear-btn:hover {
+    background-color: var(--clear-btn-hover-light);
+}
+.calculator-container.dark-theme .clear-btn:hover {
+    box-shadow: 0 6px 12px var(--shadow-color-dark);
+}
+
+.function-btn {
+    background-color: var(--function-btn-bg-light);
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.0em;
+}
+.calculator-container.dark-theme .function-btn {
+    background-color: var(--function-btn-bg-dark);
+}
+.function-btn:hover {
+    background-color: var(--function-btn-hover-light);
+}
+.calculator-container.dark-theme .function-btn:hover {
+    box-shadow: 0 6px 12px var(--shadow-color-dark);
+}
+
+/* Styling for the zero button */
+.zero-btn {
+    grid-column: span 2; /* Default span for 6-column layout */
+}
+
+
+/* Theme toggle button */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: var(--btn-bg-light);
+    color: var(--text-color-light);
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.2em;
+    cursor: pointer;
+    box-shadow: 0 2px 5px var(--shadow-color-light);
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100; /* Ensure it's on top */
+}
+
+.calculator-container.dark-theme .theme-toggle {
+    background-color: var(--btn-bg-dark);
+    color: var(--text-color-dark);
+    box-shadow: 0 2px 5px var(--shadow-color-dark);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .calculator-container {
+        width: 90%; /* Make calculator wider on tablets */
+        padding: 25px;
+    }
+
+    .calculator-buttons {
+        gap: 10px;
+        grid-template-columns: repeat(6, 1fr); /* Still 6 columns for tablet, adjust button sizes */
+    }
+
+    .btn {
+        padding: 15px 0;
+        font-size: 1.2em;
+        border-radius: 12px;
+    }
+
+    .main-display {
+        font-size: 2em;
+    }
+
+    .history-display {
+        font-size: 1em;
+    }
+
+    .equals-btn {
+        font-size: 1.6em;
+    }
+
+    .clear-btn {
+        font-size: 1.1em;
+    }
+
+    .function-btn {
+        font-size: 0.9em;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1em;
+        top: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .calculator-container {
+        width: 95%; /* Almost full width on mobile */
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .calculator-buttons {
+        gap: 8px;
+        grid-template-columns: repeat(4, 1fr); /* 4 columns for phones */
+    }
+
+    /* Adjust button spans for 4-column layout */
+    .equals-btn {
+        grid-column: span 2; /* For 4-column grid, make it span 2 */
+    }
+
+    .zero-btn {
+        grid-column: span 2; /* For 4-column grid, make '0' span 2 columns */
+    }
+
+    /* Override wider spans for mobile, if they were applied in default */
+    .wide-equals-btn {
+        grid-column: span 2; /* Ensure it's span 2 on mobile, overrides any wider default */
+    }
+    
+    .btn {
+        padding: 12px 0;
+        font-size: 1em;
+        border-radius: 10px;
+    }
+
+    .main-display {
+        font-size: 1.8em;
+    }
+
+    .history-display {
+        font-size: 0.9em;
+    }
+
+    .equals-btn {
+        font-size: 1.4em;
+    }
+
+    .clear-btn {
+        font-size: 1em;
+    }
+
+    .function-btn {
+        font-size: 0.8em;
+    }
+
+    .theme-toggle {
+        width: 35px;
+        height: 35px;
+        font-size: 1em;
+        top: 10px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 320px) {
+    .calculator-container {
+        padding: 15px;
+    }
+
+    .btn {
+        font-size: 0.9em;
+        padding: 10px 0;
+    }
+
+    .main-display {
+        font-size: 1.5em;
+    }
+
+    .history-display {
+        font-size: 0.8em;
+    }
+
+    .equals-btn {
+        font-size: 1.2em;
+    }
+}
