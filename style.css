@@ -45,7 +45,7 @@ body {
     --function-btn-bg-dark: #2784A8;
     --function-btn-hover-dark: #1976d2;
     --shadow-color-dark: black;
-    --border-color-dark: white; 
+    --border-color-dark: white;
 }
 
 /* Dark theme specific styles for body */
@@ -59,7 +59,7 @@ body.dark-theme {
     border-radius: 20px;
     box-shadow: 0 15px 30px var(--shadow-color-light);
     padding: 30px;
-    width: 320px; 
+    width: 320px;
     border: 1px solid var(--border-color-light);
     transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
@@ -125,7 +125,7 @@ body.dark-theme {
 /* Buttons grid layout */
 .calculator-buttons {
     display: grid;
-    grid-template-columns: repeat(6, 1fr); /* Default 6 columns */
+    grid-template-columns: repeat(6, 1fr); /* Default 6 columns for all sizes */
     gap: 12px;
 }
 
@@ -204,7 +204,7 @@ body.dark-theme {
 }
 /* Styling for the wide equals button in 6-column layout */
 .wide-equals-btn {
-    grid-column: span 3; 
+    grid-column: span 3;
 }
 
 .calculator-container.dark-theme .equals-btn {
@@ -287,16 +287,16 @@ body.dark-theme {
 }
 
 
-/* Responsive adjustments */
+/* Responsive adjustments - REMOVE OR ADJUST THIS PART FOR CONSISTENT MOBILE DESIGN */
 @media (max-width: 768px) {
     .calculator-container {
         width: 90%; /* Make calculator wider on tablets */
         padding: 25px;
     }
 
+    /* The grid-template-columns: repeat(6, 1fr); for .calculator-buttons is already outside media query, so no need to repeat here */
     .calculator-buttons {
-        gap: 10px;
-        grid-template-columns: repeat(6, 1fr); /* Still 6 columns for tablet, adjust button sizes */
+        gap: 10px; /* Slightly smaller gap for smaller screens */
     }
 
     .btn {
@@ -334,32 +334,31 @@ body.dark-theme {
     }
 }
 
-@media (max-width: 480px) {
+/* REMOVE THIS MEDIA QUERY TO ENSURE 6-COLUMN LAYOUT ON MOBILE */
+/* @media (max-width: 480px) {
     .calculator-container {
-        width: 95%; /* Almost full width on mobile */
+        width: 95%;
         padding: 20px;
         border-radius: 15px;
     }
 
     .calculator-buttons {
         gap: 8px;
-        grid-template-columns: repeat(4, 1fr); /* 4 columns for phones */
+        grid-template-columns: repeat(4, 1fr);
     }
 
-    /* Adjust button spans for 4-column layout */
     .equals-btn {
-        grid-column: span 2; /* For 4-column grid, make it span 2 */
+        grid-column: span 2;
     }
 
     .zero-btn {
-        grid-column: span 2; /* For 4-column grid, make '0' span 2 columns */
+        grid-column: span 2;
     }
 
-    /* Override wider spans for mobile, if they were applied in default */
     .wide-equals-btn {
-        grid-column: span 2; /* Ensure it's span 2 on mobile, overrides any wider default */
+        grid-column: span 2;
     }
-    
+
     .btn {
         padding: 12px 0;
         font-size: 1em;
@@ -393,11 +392,14 @@ body.dark-theme {
         top: 10px;
         right: 10px;
     }
-}
+} */
 
+/* You can keep or adjust this if you want very small screen specific font adjustments,
+   but ensure the grid layout is handled by the main .calculator-buttons rule */
 @media (max-width: 320px) {
     .calculator-container {
         padding: 15px;
+        width: 100%;
     }
 
     .btn {
