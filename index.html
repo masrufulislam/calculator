@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nova · Graphing Calculator</title><link rel="icon" href="nova.svg"><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><img src="nova.svg" width="38" alt="">Nova</div><nav id="nav"></nav><div id="utils"></div></header>
+<main><section id="calc">
+<div class="row"><div id="angle" class="seg"></div><div id="extras"></div></div>
+<div class="display"><div id="prior"></div><input id="expr" aria-label="Calculation" autocomplete="off" spellcheck="false" placeholder="0" maxlength="350"><div id="hint" aria-live="polite"></div></div>
+<div id="memory"></div><div id="keys"></div></section>
+<section id="graph"><div class="toolbar row"><div id="views"></div><div id="actions"></div></div>
+<div id="stage"><canvas aria-label="Interactive coordinate graph"></canvas><div id="zoom"></div><div id="tip"></div><div id="data"></div></div>
+<div id="equations"><div class="row"><strong>Functions</strong><div id="add"></div></div><div id="list"></div></div></section></main>
+<footer></footer><dialog><div class="row"><h2></h2><div id="close"></div></div><div id="body"></div></dialog><div id="toast" role="status"></div>
+<script src="math.js"></script><script src="script.js"></script></body></html>
